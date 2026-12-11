@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Iluminate\Database\Eloquent\Factories\HasFactory;
-use Iluminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Tugas extends Model
 {

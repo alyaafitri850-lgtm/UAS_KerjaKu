@@ -10,7 +10,11 @@ class DashboardController extends Controller
 {
     public function dashboard()
     {
-        return view('admin.dashboard');
+        $totalDivisi = Divisi::count();
+        $totalTugas = Tugas::count();
+        $tugasSelesai = Tugas::where('status', 'selesai')->count();
+
+        return view('admin.dashboard', compact('totalDivisi', 'totalTugas', 'tugasSelesai'));
     }
 
     // DIVISI
@@ -77,7 +81,6 @@ class DashboardController extends Controller
             'divisi_id' => 'required|exists:divisi,id',
             'judul_tugas' => 'required|max:150',
             'deskripsi' => 'nullable',
-            'prioritas' => 'required|in:rendah,sedang,tinggi',
             'status' => 'required|in:belum dikerjakan,proses,selesai',
             'tenggat' => 'nullable|date',
             'lampiran' => 'nullable|max:255',
@@ -94,7 +97,6 @@ class DashboardController extends Controller
             'divisi_id' => 'required|exists:divisi,id',
             'judul_tugas' => 'required|max:150',
             'deskripsi' => 'nullable',
-            'prioritas' => 'required|in:rendah,sedang,tinggi',
             'status' => 'required|in:belum dikerjakan,proses,selesai',
             'tenggat' => 'nullable|date',
             'lampiran' => 'nullable|max:255',

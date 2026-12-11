@@ -51,7 +51,7 @@
         <div class="stat-card-accent d-flex justify-content-between align-items-center">
             <div>
                 <div class="stat-card-label">Total Divisi</div>
-                <p class="stat-card-value">0</p>
+                <p class="stat-card-value">{{ $totalDivisi ?? 0 }}</p>
             </div>
             <i class="bi bi-diagram-3 stat-card-icon"></i>
         </div>
@@ -62,7 +62,7 @@
         <div class="stat-card-accent d-flex justify-content-between align-items-center">
             <div>
                 <div class="stat-card-label">Total Tugas</div>
-                <p class="stat-card-value">0</p>
+                <p class="stat-card-value">{{ $totalTugas ?? 0 }}</p>
             </div>
             <i class="bi bi-list-task stat-card-icon"></i>
         </div>
@@ -73,7 +73,7 @@
         <div class="stat-card-accent d-flex justify-content-between align-items-center">
             <div>
                 <div class="stat-card-label">Tugas Selesai</div>
-                <p class="stat-card-value">0</p>
+                <p class="stat-card-value">{{ $tugasSelesai ?? 0 }}</p>
             </div>
             <i class="bi bi-check2-circle stat-card-icon"></i>
         </div>
