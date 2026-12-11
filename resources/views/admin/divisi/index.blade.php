@@ -89,7 +89,7 @@
                 <thead>
                     <tr>
                         <th style="width: 65px;" class="text-center">No</th>
-                        <th>Nama Divisi</th>
+                        <th class="text-start">Nama Divisi</th>
                         <th class="text-start">Keterangan</th>
                         <th style="width: 150px;" class="text-center">Aksi</th>
                     </tr>
@@ -97,7 +97,7 @@
                 <tbody>
                     @forelse($divisis ?? [] as $index => $divisi)
                         <tr>
-                            <td class="text-center text-muted text-start">{{ $index + 1}}</td>
+                            <td class="text-center text-muted">{{ $index + 1}}</td>
                             <td class="fw-semibold text-start">{{ $divisi->nama_divisi }}</td>
                             <td class="text-muted text-start">{{ $divisi->keterangan ?: '-' }}</td>
                             <td class="text-center">
@@ -169,8 +169,7 @@
                                       id="tambah_keterangan"
                                       name="keterangan"
                                       rows="3"
-                                      placeholder="Keterangan singkat tugas utama divisi...">{{ old('keterangan') }}
-                            </textarea>
+                                      placeholder="Keterangan singkat tugas utama divisi...">{{ old('keterangan') }}</textarea>
                         </div>
                     </div>
                     <div class="modal-footer">

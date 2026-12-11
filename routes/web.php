@@ -19,4 +19,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::delete('/divisi/{id}', [DashboardController::class, 'divisiDestroy'])->name('divisi.destroy');
 
     Route::get('/tugas', [DashboardController::class, 'tugasIndex'])->name('tugas.index');
+
+    Route::post('/tugas', [DashboardController::class, 'tugasStore'])->name('tugas.store');
+    Route::put('/tugas/{id}', [DashboardController::class, 'tugasUpdate'])->name('tugas.update');
+    Route::delete('/tugas/{id}', [DashboardController::class, 'tugasDestroy'])->name('tugas.destroy');
 });

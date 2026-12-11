@@ -12,4 +12,9 @@ class Divisi extends Model
         'nama_divisi',
         'keterangan',
     ];
+
+    public function tugas()
+    {
+        return $this->hasMany(Tugas::class, 'divisi_id');
+    }
 }

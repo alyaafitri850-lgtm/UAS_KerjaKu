@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Divisi;
+use App\Models\Tugas;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -12,6 +13,7 @@ class DashboardController extends Controller
         return view('admin.dashboard');
     }
 
+    // DIVISI
     public function divisiIndex(Request $request)
     {
         if ($request->search) {
@@ -54,9 +56,60 @@ class DashboardController extends Controller
         return redirect()->route('admin.divisi.index')->with('success', 'Divisi berhasil dihapus.');
     }
 
-    public function tugasIndex()
+    // TUGAS
+    public function tugasIndex(Request $request)
     {
-        return view('admin.tugas.index');
+        if ($request->search) {
+            $tugass = Tugas::with('divisi')
+                ->where('judul_tugas', 'Like', '%' . $request->search . '%')
+                ->get();
+        } else {
+            $tugass = Tugas::with('divisi')->get();
+        }
+
+        $divisis = Divisi::all();
+        return view('admin.tugas.index', compact('tugass', 'divisis'));
+    }
+
+    public function tugasStore(Request $request)
+    {
+        $validated = $request->validate([
+            'divisi_id' => 'required|exists:divisi,id',
+            'judul_tugas' => 'required|max:150',
+            'deskripsi' => 'nullable',
+            'prioritas' => 'required|in:rendah,sedang,tinggi',
+            'status' => 'required|in:belum dikerjakan,proses,selesai',
+            'tenggat' => 'nullable|date',
+            'lampiran' => 'nullable|max:255',
+        ]);
+
+        Tugas::create($validated);
+
+        return redirect()->route('admin.tugas.index')->with('success', 'Tugas berhasil ditambah.');
+    }
+
+    public function tugasUpdate(Request $request, $id)
+    {
+        $validated  = $request->validate([
+            'divisi_id' => 'required|exists:divisi,id',
+            'judul_tugas' => 'required|max:150',
+            'deskripsi' => 'nullable',
+            'prioritas' => 'required|in:rendah,sedang,tinggi',
+            'status' => 'required|in:belum dikerjakan,proses,selesai',
+            'tenggat' => 'nullable|date',
+            'lampiran' => 'nullable|max:255',
+        ]);
+
+        Tugas::findOrFail($id)->update($validated);
+
+        return redirect()->route('admin.tugas.index')->with('success', 'Tugas berhasil diupdate');
+    }
+
+    public function tugasDestroy($id)
+    {
+        Tugas::findOrFail($id)->delete();
+
+        return redirect()->route('admin.tugas.index')->with('success', 'Tugas berhasil dihapus.');
     }
 }
 
